@@ -505,7 +505,7 @@ def build_llms():
     lines += [f"- [{c['name']}]({SITE}/calculators/{c['slug']}.html): {c['meta']}" for c in CALCS]
     lines += ["", "## About and guides", "",
               f"- [About Jack Perkins]({SITE}/about.html): Background, four generations of banking, and how Jack works with his dad Duncan.",
-              f"- [DIY Home Loan]({SITE}/diy.html): A home loan structure using a split loan and line of credit to pay down debt while investing.",
+              f"- [The FITTER Home Loan]({SITE}/diy.html): A home loan built to pay down your home faster while you build wealth: a GISI home loan split plus an investment line of credit, with 20 rules.",
               f"- [FAQ]({SITE}/faq.html): Common questions about using a mortgage broker.",
               f"- [Articles & Resources]({SITE}/resources.html): Articles, calculators and government schemes.",
               ""]
