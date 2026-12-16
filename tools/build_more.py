@@ -1,4 +1,4 @@
-"""Generates the calculator pages, about page, articles index and articles, credit guide placeholder,
+"""Generates the calculator pages, about page, articles index and articles, credit guide,
 sitemap.xml and llms.txt. Called from tools/build.py."""
 import os
 from datetime import date
@@ -436,33 +436,62 @@ def build_articles():
     print("articles:", len(ARTICLES), "+ index")
 
 
-# ---------------------------------------------------------------- credit guide placeholder
+# ---------------------------------------------------------------- credit guide
 def build_credit_guide():
+    from content_credit_guide import INTRO, SECTIONS, UPDATED
     path = "/credit-guide.html"
     trail = [("Home", "/"), ("Credit Guide", path)]
-    page = head("Credit Guide | Home Loan Essentials", "Home Loan Essentials Credit Guide.", path,
+    page = head("Credit Guide | Home Loan Essentials",
+                "Home Loan Essentials Credit Guide: who we are, our credit licences, how we are paid, and how to make a complaint.", path,
                 ld=[breadcrumbs_ld(trail)], extra_head='<meta name="robots" content="noindex"/>\n')
+    sections = "".join(f"<h2>{h}</h2>{body}" for h, body in SECTIONS)
     page += f"""
-<!-- TODO (Jack): your licensee (aggregator) supplies an approved Credit Guide. Paste its text into this page, or upload the PDF
-     to /docs/credit-guide.pdf and link it below. Then remove the robots noindex line in tools/build_more.py and rerun the build. -->
+<!-- Text lives in tools/content_credit_guide.py. Items marked CONFIRM there need the licensee's approval. -->
 <section class="page-hero">
   <div class="wrap">
     {crumbs_html(trail)}
     <p class="eyebrow">Legal</p>
     <h1>Credit <em>Guide</em></h1>
-    <p class="lead">Our Credit Guide explains who we are, how we are paid, and what to do if you have a complaint.</p>
+    <p class="lead">Who we are, how we are paid, and what to do if you have a complaint.</p>
   </div>
 </section>
 <section class="sec sec--tight sec--paper">
   <div class="wrap">
     <div class="prose">
-      <p>Our current Credit Guide is available on request. Call Jack on <a href="tel:0478938981">0478 938 981</a> or email <a href="mailto:jack@homeloanessentials.com.au">jack@homeloanessentials.com.au</a> and we will send you a copy.</p>
+      <p><em>Last updated {UPDATED}</em></p>
+      <p>{INTRO}</p>
+      <p><a class="btn-line" href="/docs/credit-guide.pdf" download>Download the Credit Guide (PDF)</a></p>
+      {sections}
+      <p><a class="btn-line" href="/docs/credit-guide.pdf" download>Download the Credit Guide (PDF)</a></p>
     </div>
   </div>
 </section>
 """
     page += foot()
     write("credit-guide.html", page)
+    # Print version used to make docs/credit-guide.pdf (node tools/make_credit_guide_pdf.js)
+    printable = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Credit Guide | Home Loan Essentials</title>
+<style>
+@page {{ size: A4; margin: 18mm 18mm 20mm; }}
+body {{ font-family: Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1d2b25; }}
+header {{ border-bottom: 2px solid #2a5c45; padding-bottom: 8px; margin-bottom: 14px; }}
+header .brand {{ font-size: 18pt; font-weight: bold; color: #2a5c45; }}
+header .sub {{ color: #555; font-size: 9pt; }}
+h1 {{ font-size: 20pt; margin: 6px 0 4px; }}
+h2 {{ font-size: 12pt; color: #2a5c45; margin: 16px 0 4px; page-break-after: avoid; }}
+p, li {{ margin: 0 0 6px; }}
+ul {{ margin: 0 0 6px 18px; padding: 0; }}
+a {{ color: #1d2b25; text-decoration: none; }}
+</style></head><body>
+<header><div class="brand">Home Loan Essentials</div>
+<div class="sub">Jack Perkins, Credit Representative 560074 · Purple Circle Financial Services Pty Ltd, ABN 21 611 305 170, Australian Credit Licence 486112 · Home Loan Essentials Pty Ltd, Australian Credit Licence 389160</div></header>
+<h1>Credit Guide</h1>
+<p><em>Last updated {UPDATED}</em></p>
+<p>{INTRO}</p>
+{sections}
+</body></html>
+"""
+    write("tools/credit-guide-print.html", printable)
 
 
 # ---------------------------------------------------------------- sitemap, llms.txt
