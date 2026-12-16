@@ -147,7 +147,7 @@ def build_about():
     path = "/about.html"
     trail = [("Home", "/"), ("About", path)]
     desc = ("Jack Perkins is a Gold Coast mortgage broker from a four-generation banking family. How he works, "
-            "and how he works alongside his dad Duncan, a broker, financial planner and tax agent.")
+            "and how he works alongside his dad Duncan, a broker, ex financial planner and tax agent.")
     person_ld = {
         "@context": "https://schema.org",
         "@type": "AboutPage",
@@ -184,7 +184,7 @@ def build_about():
         <p class="eyebrow">The story</p>
         <h2 class="h2" id="story-title">Four generations of <em>banking</em></h2>
         <p class="bio">Jack grew up in a banking family. His great-grandfather started at the Bank of NSW in the 1930s, his grandfather spent over 30 years at Westpac, and both his parents worked in financial services.</p>
-        <p class="bio">He started Home Loan Essentials to offer something that is harder to find than it should be: straight answers, no hard sell, and a broker who stays with you through the entire process.</p>
+        <p class="bio">At Home Loan Essentials, owned by his dad Duncan, Jack offers something that is harder to find than it should be: straight answers, no hard sell, and a broker who stays with you through the entire process.</p>
         <p class="bio">Jack is based in Helensvale on the Gold Coast and works with clients right across Australia, in person or entirely online.</p>
         <a href="/#contact" class="btn-green">Get in Touch</a>
       </div>
@@ -227,7 +227,7 @@ def build_about():
       <p class="lead">Jack's dad, Duncan Perkins, has more than 40 years across banking, finance broking, accounting and financial planning. He is the owner of Tax Time Accountants &amp; Home Loan Essentials.</p>
     </div>
     <div>
-      <p class="lead" style="max-width:none">A home loan rarely sits on its own. It touches your tax, your cash flow, your business and your long-term plans. Because Duncan is a broker, a financial planner and a tax agent, Jack can bring him into the conversation when a loan decision has a tax or planning side to it.</p>
+      <p class="lead" style="max-width:none">A home loan rarely sits on its own. It touches your tax, your cash flow, your business and your long-term plans. Because Duncan is a broker, an ex financial planner and a tax agent, Jack can bring him into the conversation when a loan decision has a tax or planning side to it.</p>
       <ul class="ticks" style="margin-top:2rem">
         <li>Structuring investment loans so they make sense at tax time, not just on settlement day.</li>
         <li>Self-employed clients whose income needs an accountant's eye before it goes to a lender.</li>
@@ -493,6 +493,7 @@ def build_llms():
         "- Email: jack@homeloanessentials.com.au",
         "- Location: Gold Coast & Brisbane, Australia. Works with clients in every state and territory, in person or online.",
         "- Jack Perkins is Credit Representative 560074 of Purple Circle Financial Services Pty Ltd (ABN 21 611 305 170), Australian Credit Licence 486112.",
+        "- Home Loan Essentials Pty Ltd holds its own Australian Credit Licence 389160 and arranges loans under it with Mortgage House and Mortgage Street.",
         "- All content on this site is general information only, not personal credit or financial advice.",
         "",
     ]
